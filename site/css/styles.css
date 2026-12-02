@@ -13,38 +13,6 @@
   --focus: #1f6f50;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #0e0f10;
-    --bg-sidebar: #0e0f10;
-    --ink: #eceeec;
-    --ink-muted: #93979c;
-    --ink-faint: #54585d;
-    --rule: #262829;
-    --accent: #6fd3a8;
-    --accent-soft: #6fd3a81a;
-    --live: #6fd3a8;
-    --paused: #e3a564;
-    --focus: #6fd3a8;
-  }
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0e0f10;
-  --bg-sidebar: #0e0f10;
-  --ink: #eceeec;
-  --ink-muted: #93979c;
-  --ink-faint: #54585d;
-  --rule: #262829;
-  --accent: #6fd3a8;
-  --accent-soft: #6fd3a81a;
-  --live: #6fd3a8;
-  --paused: #e3a564;
-  --focus: #6fd3a8;
-}
-
 * {
   box-sizing: border-box;
 }
@@ -782,7 +750,14 @@ button:focus-visible {
 .btn-primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: var(--bg);
+  color: #fff;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background: #185a40;
+  border-color: #185a40;
+  color: #fff;
 }
 
 .social {
