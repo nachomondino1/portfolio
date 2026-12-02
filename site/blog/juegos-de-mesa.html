@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Armé una página para resolver dos problemas con mi ludoteca de 30 juegos de mesa · Ignacio Mondino</title>
+  <meta name="description" content="Decidir a qué jugar según cuántos somos y qué juego comprar: una página sobre mi colección de BoardGameGeek.">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nachomondino1.github.io/portfolio/blog/juegos-de-mesa.html">
+  <meta property="og:title" content="Armé una página para resolver dos problemas con mi ludoteca de 30 juegos de mesa">
+  <meta property="og:description" content="Decidir a qué jugar según cuántos somos y qué juego comprar: una página sobre mi colección de BoardGameGeek.">
+  <meta property="og:image" content="https://nachomondino1.github.io/portfolio/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Armé una página para resolver dos problemas con mi ludoteca de 30 juegos de mesa">
+  <meta name="twitter:description" content="Decidir a qué jugar según cuántos somos y qué juego comprar: una página sobre mi colección de BoardGameGeek.">
+  <meta name="twitter:image" content="https://nachomondino1.github.io/portfolio/img/og-image.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="preload" href="../data/posts.json" as="fetch" crossorigin>
+  <script>
+    try {
+      if (localStorage.getItem("ficheroLang") === "en") document.documentElement.setAttribute("lang", "en");
+    } catch (e) {}
+  </script>
+</head>
+<body data-root="../">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">Nacho Mondino</a>
+      <nav class="topnav" aria-label="Principal">
+        <a href="../proyectos.html"><span data-lang="es">Proyectos</span><span data-lang="en" hidden>Projects</span></a>
+        <a href="../blog.html" aria-current="page"><span data-lang="es">Blog</span><span data-lang="en" hidden>Blog</span></a>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang-btn="es">ES</button>
+        <button type="button" data-lang-btn="en">EN</button>
+      </div>
+    </div>
+  </header>
+  <main class="article-page" data-post-slug="juegos-de-mesa">
+    <a class="back" href="../blog.html"><span data-lang="es">← Todos los posts</span><span data-lang="en" hidden>← All posts</span></a>
+    <article class="post">
+      <div class="meta-row">
+        <span class="tag">Datos</span>
+        <time datetime="2026-11-25">25 Nov 2026</time>
+        <span>2 min</span>
+      </div>
+      <h1>Armé una página para resolver dos problemas con mi ludoteca de 30 juegos de mesa</h1>
+      <p class="en-note" data-lang="en" hidden>This post is in Spanish.</p>
+      <div class="post-body" lang="es">
+            <p>Es de uso personal, aunque la adapté por si alguien es igual de nerd que yo con los juegos de mesa. 🎲</p>
+            <p>🔴 <strong>Problema 1: decidir rápido a qué jugar</strong><br>Los sábados juego al fútbol y después me quedo en la casa de un amigo, y casi siempre me acordaba <strong>a último momento</strong> de que tenía que llevar juegos. O estaba en casa con 6 o 7 amigos y alguien decía: “che, ¿cuál jugamos?”. Para saber cuál, tenía que ir a la estantería, <strong>mirar las cajas una por una</strong>, filtrarlas según cuántos éramos, armar la lista de posibles y recién después elegir. Demasiado tiempo.</p>
+            <p>Y cuidado: “se puede jugar” no siempre es “funciona bien”. El Cazabombas dice 2 a 5 en la caja, pero la comunidad lo recomienda de 3 a 5 y lo ideal es de a 4.</p>
+            <p>🟢 <strong>La solución: ¿A qué jugamos hoy?</strong><br>Pongo <strong>cuántos somos</strong> y me muestra solo los juegos que se pueden jugar con esa cantidad, ordenados por ranking y priorizando los de cantidad ideal. De revisar cajas a una lista para elegir, en segundos.</p>
+            <p>🔴 <strong>Problema 2: decidir qué juego comprar</strong><br>Para hacer crecer la ludoteca, BoardGameGeek no me alcanzaba. Su buscador avanzado devuelve una tabla, le falta información y no encontré cómo filtrar por complejidad. Además está pensado para el público de EE.UU., así que no hay precios ni tiendas de acá 🇦🇷.</p>
+            <p>🟢 <strong>La solución: ¿Cuál comprar?</strong></p>
+            <ul class="post-list">
+              <li>Un filtrado propio con los datos de BGG, en cards y con enfoque Argentina: link a Cazagangas para el precio local y acceso directo a Mercado Libre para comparar.</li>
+              <li>Un análisis de mi ludoteca que detecta los huecos de la colección: por ejemplo, que no tengo ningún juego ideal para una sola persona, que todos son de complejidad baja o que no tengo ninguno de deck building. Así sé qué buscar antes de filtrar.</li>
+            </ul>
+            <p><strong>No reemplaza a BGG, lo complementa.</strong> Mi lista de BGG sigue siendo la fuente de todo: si la actualizo allá, se refleja acá.</p>
+            <p>📺 En el video (1:38) muestro cómo funciona.</p>
+          </div>
+      <div class="links">
+            <a href="https://boardgame-mvp.nachomondino1.workers.dev/" target="_blank" rel="noopener"><span data-lang="es">Ver el sitio web →</span><span data-lang="en" hidden>View the website →</span></a>
+            <a href="https://www.linkedin.com/feed/update/urn:li:activity:7529603592966520833/" target="_blank" rel="noopener"><span data-lang="es">Ver post original en LinkedIn →</span><span data-lang="en" hidden>View original post on LinkedIn →</span></a>
+          </div>
+    </article>
+  </main>
+
+  <script src="../js/site.js"></script>
+</body>
+</html>
