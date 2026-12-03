@@ -32,6 +32,10 @@
     "review-analysis": {
       "es": "Análisis de Reseñas",
       "en": "Review Analysis"
+    },
+    "inversion": {
+      "es": "Tablero de Inversión",
+      "en": "Investment Dashboard"
     }
   },
   "posts": [
