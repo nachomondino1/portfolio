@@ -1035,3 +1035,36 @@ button:focus-visible {
     padding: 20px 18px 18px;
   }
 }
+
+/* Links de cada card: fila pareja sin importar cuántos botones haya */
+.links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.links .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 16px;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.links .btn.primary:hover,
+.links .btn.primary:focus-visible {
+  background: transparent;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.links .btn.primary {
+  color: #fff;
+}
+
+.links .btn .ico {
+  width: 16px;
+  height: 16px;
+}
