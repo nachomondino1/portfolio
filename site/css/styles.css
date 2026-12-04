@@ -1147,3 +1147,30 @@ button:focus-visible {
   color: var(--accent);
   text-decoration: underline;
 }
+
+/* Encabezado de la tabla interna fijo bajo la topbar. overflow-x en el wrapper
+   rompería el sticky (se pegaría al wrapper, no al viewport), así que solo se
+   activa cuando la pantalla es más angosta que la tabla. */
+.ops-scroll {
+  overflow-x: visible;
+}
+
+.ops thead th {
+  position: sticky;
+  top: 56px;
+  z-index: 5;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+  padding-top: 14px;
+  padding-bottom: 10px;
+}
+
+@media (max-width: 1130px) {
+  .ops-scroll {
+    overflow-x: auto;
+  }
+
+  .ops thead th {
+    position: static;
+  }
+}
