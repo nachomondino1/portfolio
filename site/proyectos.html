@@ -575,8 +575,8 @@
           <div class="block">
             <span class="label"><span data-lang="es">Objetivo del proyecto</span><span data-lang="en" hidden>Project objective</span></span>
             <p>
-              <span data-lang="es">Tener en un solo lugar los indicadores que uso para decidir el portafolio (precios, ratios, CAPE, correlaciones) y recibir un aviso por mail cuando se cumple una regla, en vez de revisar varias fuentes sueltas a mano.</span>
-              <span data-lang="en" hidden>Having the indicators I use to decide my portfolio (prices, ratios, CAPE, correlations) in one place, and getting an email alert when a rule triggers, instead of checking scattered sources by hand.</span>
+              <span data-lang="es">Tener en un solo lugar los indicadores que uso para decidir el portafolio (precios, ratios, CAPE, correlaciones) y recibir un aviso cuando se cumple una regla, en vez de revisar varias fuentes sueltas a mano.</span>
+              <span data-lang="en" hidden>Having the indicators I use to decide my portfolio (prices, ratios, CAPE, correlations) in one place, and getting an alert when a rule triggers, instead of checking scattered sources by hand.</span>
             </p>
           </div>
           <p class="line"><span class="label">Stack</span><span class="value">
@@ -593,16 +593,16 @@
             <div class="block">
               <span class="label"><span data-lang="es">¿De qué se trata?</span><span data-lang="en" hidden>What's it about?</span></span>
               <p>
-                <span data-lang="es">Tablero con cuatro páginas (Mercado, Valuación, Correlaciones, Diversificación): precios y retornos de un watchlist de índices, commodities, bonos y países; ratios (S&amp;P 500/Oro, US/Ex-US, Acciones/Bonos) con su percentil histórico; CAPE por país; y una matriz de correlaciones sobre retornos mensuales de 3 años. Las reglas de alerta ("cuando el S&amp;P 500 toque X, hacé Y") viven en un YAML y disparan un mail cuando se cumplen.</span>
-                <span data-lang="en" hidden>A dashboard with four pages (Market, Valuation, Correlations, Diversification): prices and returns for a watchlist of indices, commodities, bonds and countries; ratios (S&amp;P 500/Gold, US/Ex-US, Stocks/Bonds) with their historical percentile; CAPE by country; and a correlation matrix over 3-year monthly returns. Alert rules ("when the S&amp;P 500 hits X, do Y") live in a YAML file and trigger an email when they fire.</span>
+                <span data-lang="es">Tablero con una página de mercado (precios y retornos de un watchlist de índices, commodities, bonos y Bitcoin, más el clima del mercado: VIX, curva, tasa a 10 años, dólar y distancia a la media de 200 días) y dos áreas. Asset allocation: riesgo, ratios entre clases (S&amp;P 500/Oro, Acciones/Bonos) con su percentil histórico y una balanza que marca los extremos de compra, y correlaciones entre clases. Renta variable: país (con el CAPE y su mínimo y máximo histórico), sector y tamaño. Una página de Caídas muestra los episodios del S&amp;P 500 y qué rindió entrar a -10%, -20% y -30%. Las reglas de alerta (comprar en caídas por tramos, aviso si el S&amp;P 500 pierde su media de 200 días) viven en un YAML y avisan cuando se cumplen.</span>
+                <span data-lang="en" hidden>A dashboard with a market page (prices and returns for a watchlist of indices, commodities, bonds and Bitcoin, plus market conditions: VIX, yield curve, 10-year rate, dollar and distance to the 200-day average) and two areas. Asset allocation: risk, ratios between asset classes (S&amp;P 500/Gold, Stocks/Bonds) with their historical percentile and a scale that flags buying extremes, and correlations between classes. Equities: country (with CAPE and its historical min and max), sector and size. A Drawdowns page shows S&amp;P 500 episodes and what buying at -10%, -20% and -30% returned. Alert rules (buy the dip in tiers, a warning if the S&amp;P 500 loses its 200-day average) live in a YAML file and notify when they fire.</span>
               </p>
             </div>
             <div class="block">
               <span class="label"><span data-lang="es">Resultados</span><span data-lang="en" hidden>Results</span></span>
               <ul>
                 <li><span data-lang="es">El sitio se regenera solo de lunes a viernes después del cierre de EE.UU. (GitHub Actions), sin mantenimiento manual</span><span data-lang="en" hidden>The site rebuilds itself Monday through Friday after the US market close (GitHub Actions), with no manual upkeep</span></li>
-                <li><span data-lang="es">Datos no versionados: se recalculan desde cero en cada corrida, así que el sitio nunca puede quedar desincronizado del código</span><span data-lang="en" hidden>Data isn't version-controlled: it's recalculated from scratch on every run, so the site can never drift out of sync with the code</span></li>
-                <li><span data-lang="es">Alertas por mail cuando un precio o ratio cruza un umbral definido a mano (ej. percentil histórico del ratio S&amp;P 500/Oro), sin tener que chequear el mercado todos los días</span><span data-lang="en" hidden>Email alerts when a price or ratio crosses a hand-defined threshold (e.g. the historical percentile of the S&amp;P 500/Gold ratio), without having to check the market every day</span></li>
+                <li><span data-lang="es">Los datos se recalculan desde cero en cada corrida, así que el sitio no puede quedar desincronizado del código; lo único versionado es una copia de seguridad de los precios, por si Yahoo falla o limita el historial</span><span data-lang="en" hidden>Data is recalculated from scratch on every run, so the site can't drift out of sync with the code; the only versioned data is a price backup, in case Yahoo fails or limits the history</span></li>
+                <li><span data-lang="es">Alertas cuando un precio o ratio cruza un umbral definido a mano, o cuando el S&amp;P 500 pierde su media de 200 días, sin tener que chequear el mercado todos los días</span><span data-lang="en" hidden>Alerts when a price or ratio crosses a hand-defined threshold, or when the S&amp;P 500 loses its 200-day average, without having to check the market every day</span></li>
               </ul>
             </div>
             </div>
