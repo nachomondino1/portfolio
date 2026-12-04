@@ -1188,12 +1188,11 @@ button:focus-visible {
   overflow-wrap: normal;
 }
 
-.ops th:nth-child(6),
-.ops td:nth-child(6) {
+.ops .col-traffic {
   white-space: nowrap;
 }
 
-.ops td:nth-child(7) {
+.ops .col-repo {
   overflow-wrap: normal;
 }
 
@@ -1244,4 +1243,9 @@ button:focus-visible {
   padding: 1px 8px;
   border-radius: 4px;
   color: var(--ink);
+}
+
+/* Una fila por fuente: separador fuerte entre proyectos, punteado entre fuentes */
+.ops tbody tr:not(.first) > td {
+  border-top: 1px dashed var(--rule);
 }
