@@ -1336,3 +1336,9 @@ button:focus-visible {
     position: static;
   }
 }
+
+/* Texto corto: palabras clave en negrita dentro de las cards */
+.entry.card strong {
+  font-weight: 600;
+  color: var(--ink);
+}
