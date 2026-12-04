@@ -1094,7 +1094,7 @@ button:focus-visible {
 
 .ops table {
   width: 100%;
-  min-width: 860px;
+  min-width: 1040px;
   border-collapse: collapse;
   font-size: 0.85rem;
   line-height: 1.5;
