@@ -1169,3 +1169,30 @@ button:focus-visible {
   padding-top: 14px;
   padding-bottom: 10px;
 }
+
+.ops thead th {
+  background: color-mix(in srgb, var(--accent) 9%, var(--bg));
+  border-bottom-color: color-mix(in srgb, var(--accent) 30%, var(--bg));
+  padding-left: 10px;
+}
+
+.ops thead th:first-child {
+  border-top-left-radius: 8px;
+}
+
+.ops thead th:last-child {
+  border-top-right-radius: 8px;
+}
+
+.ops thead th {
+  overflow-wrap: normal;
+}
+
+.ops th:nth-child(6),
+.ops td:nth-child(6) {
+  white-space: nowrap;
+}
+
+.ops td:nth-child(7) {
+  overflow-wrap: normal;
+}
