@@ -1196,3 +1196,35 @@ button:focus-visible {
 .ops td:nth-child(7) {
   overflow-wrap: normal;
 }
+
+/* Listas de la tabla interna como chips (un chip por ítem) */
+.ops .chip {
+  display: inline-block;
+  margin: 0 6px 6px 0;
+  padding: 2px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  overflow-wrap: normal;
+}
+
+.ops .chip-code {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+}
+
+.ops .chip {
+  border-radius: 8px;
+  padding: 2px 8px;
+}
+
+.ops .chip-code {
+  overflow-wrap: normal;
+}
+
+.ops th,
+.ops td {
+  padding-right: 8px;
+}
