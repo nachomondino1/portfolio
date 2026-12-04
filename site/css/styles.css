@@ -1249,3 +1249,90 @@ button:focus-visible {
 .ops tbody tr:not(.first) > td {
   border-top: 1px dashed var(--rule);
 }
+
+/* Tooltip de la tabla interna: hover en desktop, toque en mobile (clase .open por JS) */
+.ops .info {
+  position: relative;
+  display: inline-block;
+  margin-left: 6px;
+  vertical-align: baseline;
+  cursor: help;
+  outline: none;
+}
+
+.ops .info-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--ink-faint);
+  border-radius: 50%;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.62rem;
+  line-height: 1;
+  color: var(--ink-muted);
+}
+
+.ops .info:hover .info-icon,
+.ops .info:focus-visible .info-icon,
+.ops .info.open .info-icon {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.ops .info-text {
+  display: none;
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  left: -8px;
+  width: 260px;
+  padding: 10px 12px;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 8px;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: normal;
+  box-shadow: 0 8px 24px rgba(20, 19, 15, 0.18);
+}
+
+.ops .info-text code {
+  color: #fff;
+}
+
+.ops .info:hover .info-text,
+.ops .info.open .info-text {
+  display: block;
+}
+
+@media (max-width: 700px) {
+  .ops .info-text {
+    position: fixed;
+    top: auto;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+  }
+}
+
+/* Celular: la tabla scrollea de costado dentro de su contenedor (ahí el encabezado no queda fijo) */
+@media (max-width: 700px) {
+  .ops-scroll {
+    overflow-x: auto;
+  }
+
+  .ops table {
+    min-width: 900px;
+  }
+
+  .ops thead th {
+    position: static;
+  }
+}
