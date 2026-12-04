@@ -1228,3 +1228,20 @@ button:focus-visible {
 .ops td {
   padding-right: 8px;
 }
+
+/* Actualización manual: resaltada en amarillo */
+.ops td.manual,
+.ops .legend-manual {
+  background: #fff3c4;
+}
+
+.ops td.manual {
+  box-shadow: inset 3px 0 0 #e8b923;
+  padding-left: 10px;
+}
+
+.ops .legend-manual {
+  padding: 1px 8px;
+  border-radius: 4px;
+  color: var(--ink);
+}
