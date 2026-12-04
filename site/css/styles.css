@@ -1132,3 +1132,18 @@ button:focus-visible {
 .ops table td {
   text-align: left;
 }
+
+.internal-link {
+  display: inline-block;
+  margin-top: 6px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.68rem;
+  color: var(--ink-faint);
+  text-decoration: none;
+}
+
+.internal-link:hover,
+.internal-link:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
+}
