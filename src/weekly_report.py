@@ -24,6 +24,9 @@ SITES = [
 ]
 
 
+NOT_FOUND = "404"  # GoatCounter devuelve 404 en períodos sin ninguna visita
+
+
 def fetch_total(code, start, end, token):
     """Visitas (pageviews) entre start y end (inclusive), o None si falla."""
     q = f"start={start.isoformat()}T00:00:00Z&end={end.isoformat()}T23:59:59Z"
@@ -36,7 +39,7 @@ def fetch_total(code, start, end, token):
             return json.load(r)["total"]
     except urllib.error.HTTPError as e:
         print(f"WARNING {code}: HTTP {e.code} {e.read().decode()[:300]}", file=sys.stderr)
-        return None
+        return NOT_FOUND if e.code == 404 else None
     except (urllib.error.URLError, KeyError, ValueError) as e:
         print(f"WARNING {code}: {e}", file=sys.stderr)
         return None
@@ -61,7 +64,12 @@ def build(today, token):
     pstart = pend - timedelta(days=6)
     rows = []
     for name, code in SITES:
-        rows.append((name, code, fetch_total(code, start, end, token), fetch_total(code, pstart, pend, token)))
+        cur, prev = fetch_total(code, start, end, token), fetch_total(code, pstart, pend, token)
+        # 404 en un solo período = sin visitas (el sitio existe); en ambos = sitio mal configurado
+        if NOT_FOUND in (cur, prev):
+            other = prev if cur == NOT_FOUND else cur
+            cur, prev = (None, None) if other in (NOT_FOUND, None) else (cur if cur != NOT_FOUND else 0, prev if prev != NOT_FOUND else 0)
+        rows.append((name, code, cur, prev))
     rows.sort(key=lambda r: -(r[2] or 0))
     total = sum(r[2] or 0 for r in rows)
     ptotal = sum(r[3] or 0 for r in rows)
