@@ -1,3 +1,6 @@
 __pycache__/
 .DS_Store
 .env
+
+# Versiones anteriores guardadas solo en local (p. ej. reporte por mail con Resend)
+old/
