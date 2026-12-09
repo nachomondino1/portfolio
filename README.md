@@ -28,7 +28,7 @@ Primer deploy: Settings → Pages → Source = **GitHub Actions**.
 ## Analytics
 
 Tráfico medido con [GoatCounter](https://portafolio-proyectos.goatcounter.com/) (sin cookies). El snippet vive en `site/js/site.js` y no corre en localhost.
-Cada lunes, el workflow `weekly-report` manda por mail un reporte unificado de todos los proyectos (`src/weekly_report.py`). Secrets del repo: `GOATCOUNTER_TOKEN`, `RESEND_API_KEY` (clave de solo envío), `REPORT_TO`.
+Cada lunes, el workflow `weekly-report` manda por Telegram un reporte unificado de todos los proyectos (`src/weekly_report.py`). Secrets del repo: `GOATCOUNTER_TOKEN`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
 
 ## Qué es
 

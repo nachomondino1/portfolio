@@ -1,8 +1,8 @@
-"""Reporte semanal unificado de GoatCounter (todos los sitios en un solo mail).
+"""Reporte semanal unificado de GoatCounter (todos los sitios en un solo mensaje).
 
 Uso:
   python3 -m src.weekly_report            # imprime el reporte (necesita GOATCOUNTER_TOKEN)
-  python3 -m src.weekly_report --send     # además lo manda por mail (RESEND_API_KEY y REPORT_TO en el entorno)
+  python3 -m src.weekly_report --send     # además lo manda por Telegram (TELEGRAM_BOT_TOKEN y TELEGRAM_CHAT_ID en el entorno)
 """
 import html
 import json
@@ -73,80 +73,40 @@ def build(today, token):
     rows.sort(key=lambda r: -(r[2] or 0))
     total = sum(r[2] or 0 for r in rows)
     ptotal = sum(r[3] or 0 for r in rows)
-    subject = f"Tráfico semanal: {plural(total)}"
     period = f"{start:%d/%m} al {end:%d/%m}"
     failed = [r[0] for r in rows if r[2] is None]
 
-    text = [f"Visitas del {period}, vs. la semana anterior", ""]
-    for name, code, cur, prev in rows:
-        c = "sin datos" if cur is None else plural(cur)
-        text.append(f"- {name}: {c} (antes: {'sin datos' if prev is None else prev}, {delta(cur, prev)})")
-    text += ["", f"Total: {plural(total)} (antes: {ptotal}, {delta(total, ptotal)})", ""]
-    text += [f"{n}: https://{c}.goatcounter.com/" for n, c, _, _ in rows]
+    def cell(n):
+        return "—" if n is None else str(n)
+
+    lines = [f"{'Proyecto':<22} {'Ahora':>5} {'Antes':>5} {'Cambio':>6}"]
+    for name, _, cur, prev in rows:
+        name = name if len(name) <= 22 else name[:21] + "…"
+        lines.append(f"{name:<22} {cell(cur):>5} {cell(prev):>5} {delta(cur, prev):>6}")
+    lines.append(f"{'Total':<22} {total:>5} {ptotal:>5} {delta(total, ptotal):>6}")
+
+    msg = f"<b>Tráfico semanal</b>\n{period} · {plural(total)}\n\n<pre>{html.escape(chr(10).join(lines))}</pre>"
     if failed:
-        text += ["", "No se pudo leer: " + ", ".join(failed)]
-
-    def color(d):
-        return "#1f6f50" if d.startswith("+") or d == "nuevo" else "#b42318" if d.startswith("-") else "#6e7278"
-
-    tr = ""
-    for name, code, cur, prev in rows:
-        d = delta(cur, prev)
-        tr += (
-            f'<tr><td style="padding:10px 12px;border-bottom:1px solid #eee">'
-            f'<a href="https://{code}.goatcounter.com/" style="color:#16181a;text-decoration:none">{html.escape(name)}</a></td>'
-            f'<td style="padding:10px 12px;border-bottom:1px solid #eee;text-align:right;font-weight:700;font-size:16px">'
-            f'{"—" if cur is None else cur}</td>'
-            f'<td style="padding:10px 12px;border-bottom:1px solid #eee;text-align:right;color:#6e7278">'
-            f'{"—" if prev is None else prev}</td>'
-            f'<td style="padding:10px 12px;border-bottom:1px solid #eee;text-align:right;color:{color(d)}">{d}</td></tr>'
-        )
-    td = total and delta(total, ptotal) or "="
-    body_html = f"""<div style="font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;max-width:560px;color:#16181a">
-<h2 style="margin:0 0 4px;font-size:20px">Tráfico semanal</h2>
-<p style="margin:0 0 18px;color:#6e7278">{period} · {plural(total)} en total ({delta(total, ptotal)} vs. semana anterior)</p>
-<table style="border-collapse:collapse;width:100%;font-size:14px">
-<tr style="background:#f5f5f4;color:#6e7278;font-size:12px;text-transform:uppercase">
-<th style="padding:8px 12px;text-align:left">Proyecto</th><th style="padding:8px 12px;text-align:right">Esta semana</th>
-<th style="padding:8px 12px;text-align:right">Anterior</th><th style="padding:8px 12px;text-align:right">Cambio</th></tr>
-{tr}
-<tr><td style="padding:10px 12px;font-weight:700">Total</td>
-<td style="padding:10px 12px;text-align:right;font-weight:700;font-size:16px">{total}</td>
-<td style="padding:10px 12px;text-align:right;color:#6e7278">{ptotal}</td>
-<td style="padding:10px 12px;text-align:right;color:{color(td)}">{td}</td></tr>
-</table>
-{"<p style='margin-top:16px;color:#b42318;font-size:13px'>No se pudo leer: " + html.escape(", ".join(failed)) + "</p>" if failed else ""}
-<p style="margin-top:18px;color:#6e7278;font-size:12px">Tocá el nombre de un proyecto para abrir su panel en GoatCounter.</p>
-</div>"""
-    return subject, "\n".join(text), body_html
+        msg += "\n⚠️ No se pudo leer: " + html.escape(", ".join(failed))
+    return msg
 
 
-def send(subject, text, body_html):
-    """Manda el mail por la API de Resend (clave de solo envío, sin acceso a ninguna casilla)."""
-    payload = {
-        "from": os.environ.get("REPORT_FROM", "Reporte portfolio <onboarding@resend.dev>"),
-        "to": [os.environ["REPORT_TO"]],
-        "subject": subject,
-        "text": text,
-        "html": body_html,
-    }
+def send(msg):
+    """Manda el mensaje por un bot de Telegram (TELEGRAM_BOT_TOKEN y TELEGRAM_CHAT_ID)."""
+    payload = {"chat_id": os.environ["TELEGRAM_CHAT_ID"], "text": msg, "parse_mode": "HTML", "disable_web_page_preview": True}
     req = urllib.request.Request(
-        "https://api.resend.com/emails",
+        f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/sendMessage",
         data=json.dumps(payload).encode(),
-        headers={
-            "Authorization": f"Bearer {os.environ['RESEND_API_KEY']}",
-            "Content-Type": "application/json",
-            "User-Agent": "portfolio-weekly-report/1.0",
-        },
+        headers={"Content-Type": "application/json"},
     )
     try:
         urllib.request.urlopen(req, timeout=30).read()
     except urllib.error.HTTPError as e:
-        sys.exit(f"Resend rechazó el envío ({e.code}): {e.read().decode()}")
+        sys.exit(f"Telegram rechazó el envío ({e.code}): {e.read().decode()}")
 
 
 if __name__ == "__main__":
-    subject, text, body_html = build(datetime.now(timezone.utc).date(), os.environ["GOATCOUNTER_TOKEN"])
-    print(subject + "\n\n" + text)
+    msg = build(datetime.now(timezone.utc).date(), os.environ["GOATCOUNTER_TOKEN"])
+    print(msg)
     if "--send" in sys.argv:
-        send(subject, text, body_html)
+        send(msg)
